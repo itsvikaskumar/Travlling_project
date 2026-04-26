@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .input-box {
+            margin-bottom: 15px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .input-box input:focus {
+            border-color: #4facfe;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            background: #4facfe;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #007bff;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .footer a {
+            text-decoration: none;
+            color: #4facfe;
+        }
+
+        /* ✅ Message styles */
+        .message {
+            padding: 8px;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .error {
+            background: #ff4d4d;
+        }
+
+        .success {
+            background: #28a745;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Create Account</h2>
+
+    <!-- ✅ MESSAGE DISPLAY -->
+    {% for message in messages %}
+        <div class="message {% if message.tags == 'error' %}error{% else %}success{% endif %}">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    <!-- ✅ FORM -->
+    <form action="{% url 'register' %}" method="post">
+        {% csrf_token %}
+
+        <div class="input-box">
+            <input type="text" placeholder="First Name" name="FirstName" required>
+        </div>
+
+        <div class="input-box">
+            <input type="text" placeholder="Last Name" name="LastName" required>
+        </div>
+
+        <div class="input-box">
+            <input type="text" placeholder="Username" name="UserName" required>
+        </div>
+
+        <div class="input-box">
+            <input type="email" placeholder="Email" name="email" required>
+        </div>
+
+        <div class="input-box">
+            <input type="password" placeholder="Password" name="password1" required>
+        </div>
+
+        <div class="input-box">
+            <input type="password" placeholder="Confirm Password" name="password2" required>
+        </div>
+
+        <button type="submit" class="btn">Register</button>
+    </form>
+
+    <!-- ✅ FIXED LOGIN LINK -->
+    <div class="footer">
+        <p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+    </div>
+</div>
+
+</body>
+</html>

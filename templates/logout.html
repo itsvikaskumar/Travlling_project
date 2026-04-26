@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Logout</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #ff4d4d;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e60000;
+        }
+
+        a {
+            display: block;
+            margin-top: 10px;
+            text-decoration: none;
+            color: #4facfe;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Are you sure you want to logout?</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Yes, Logout</button>
+    </form>
+
+    <a href="{% url 'home' %}">Cancel</a>
+</div>
+
+</body>
+</html>
