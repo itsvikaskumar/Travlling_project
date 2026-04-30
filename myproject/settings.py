@@ -9,7 +9,11 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'fallback-secret-key')
 
 DEBUG = False   # ❗ IMPORTANT for deployment
 
-ALLOWED_HOSTS = ['*']   # ❗ allow Render domain
+ALLOWED_HOSTS = ['.onrender.com']
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.onrender.com"
+]
 
 # APPLICATIONS
 INSTALLED_APPS = [
