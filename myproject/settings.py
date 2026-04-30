@@ -1,13 +1,15 @@
 from pathlib import Path
-import os   # ✅ FIXED IMPORT
+import os
+import dj_database_url   # ✅ keep here (top is better)
 
-# Build paths
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# SECURITY
-SECRET_KEY = 'django-insecure-&8)26s7se^v%clv$kkk383e!*h%tu#9-3&(rk3njqqu4_iljbo'
-DEBUG = True
-ALLOWED_HOSTS = []
+# 🔐 SECURITY
+SECRET_KEY = os.environ.get('SECRET_KEY', 'fallback-secret-key')
+
+DEBUG = False   # ❗ IMPORTANT for deployment
+
+ALLOWED_HOSTS = ['*']   # ❗ allow Render domain
 
 # APPLICATIONS
 INSTALLED_APPS = [
@@ -15,7 +17,7 @@ INSTALLED_APPS = [
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
-    'django.contrib.messages',   # ✅ needed for messages
+    'django.contrib.messages',
     'django.contrib.staticfiles',
     'calc',
     'accounts',
@@ -25,11 +27,12 @@ INSTALLED_APPS = [
 # MIDDLEWARE
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',   # ✅ ADD THIS
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',  # ✅ important
+    'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
@@ -39,13 +42,13 @@ ROOT_URLCONF = 'myproject.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [os.path.join(BASE_DIR, 'templates')],  # ✅ fixed
+        'DIRS': [os.path.join(BASE_DIR, 'templates')],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',  # ✅ required
+                'django.contrib.messages.context_processors.messages',
             ],
         },
     },
@@ -53,15 +56,12 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'myproject.wsgi.application'
 
-# DATABASE
+# ✅ DATABASE (Render compatible)
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'travelEle',
-        'USER': 'postgres',
-        'PASSWORD': 'abc123',
-        'HOST': 'localhost',
-    }
+    'default': dj_database_url.config(
+        default='sqlite:///db.sqlite3',
+        conn_max_age=600
+    )
 }
 
 # PASSWORD VALIDATION
@@ -78,23 +78,24 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
-# STATIC FILES
-STATIC_URL = '/static/'   # ✅ fixed
-STATICFILES_DIRS = [
-    BASE_DIR / "static"
-]
+# ✅ STATIC FILES (Render fix)
+STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')   # ❗ REQUIRED
+STATICFILES_DIRS = [BASE_DIR / "static"]
 
-# EMAIL SETTINGS (works with Gmail App Password)
+# WhiteNoise config
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+# ❌ REMOVE EMAIL PASSWORD from code (security risk)
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'vikassinghrajput264@gmail.com'
-EMAIL_HOST_PASSWORD = 'your_app_password_here'  # ⚠️ put your real app password
+EMAIL_HOST_USER = os.environ.get('EMAIL_USER')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_PASS')
 
-# LOGIN SETTINGS
+# LOGIN
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'home'
 
-# DEFAULT FIELD
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
